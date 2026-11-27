@@ -11,11 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.wire.R
 import com.example.wire.feature.profile.domain.model.Profile
 import com.example.wire.feature.profile.presentation.component.ProfileDangerZone
 import com.example.wire.feature.profile.presentation.component.ProfileHeader
@@ -303,7 +305,7 @@ fun ProfileContent(
 
                 // Version tag
                 Text(
-                    text = "NovaPay v${profile.appVersion} · Build 2026",
+                    text = stringResource(R.string.wire_v_build_2026, profile.appVersion),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 20.dp),
@@ -354,19 +356,19 @@ fun ProfileContent(
     if (uiState.showSignOutDialog) {
         AlertDialog(
             onDismissRequest = { onEvent(ProfileUiEvent.SignOutDismissed) },
-            title = { Text("Sign Out", fontWeight = FontWeight.Bold, color = Color(0xFF0B1A3E)) },
-            text = { Text("Are you sure you want to sign out? You will need to sign in again.", color = Color(0xFF5A6480)) },
+            title = { Text(stringResource(R.string.sign_out), fontWeight = FontWeight.Bold, color = Color(0xFF0B1A3E)) },
+            text = { Text(stringResource(R.string.are_you_sure_you_want_to_sign_out_you_will_need_to_sign_in_again), color = Color(0xFF5A6480)) },
             confirmButton = {
                 Button(
                     onClick = { onEvent(ProfileUiEvent.SignOutConfirmed) },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0B1A3E))
                 ) {
-                    Text("Sign Out")
+                    Text(stringResource(R.string.sign_out2))
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = { onEvent(ProfileUiEvent.SignOutDismissed) }) {
-                    Text("Cancel", color = Color(0xFF0B1A3E))
+                    Text(stringResource(R.string.cancel), color = Color(0xFF0B1A3E))
                 }
             },
             containerColor = Color(0xFFF7F5F0)
@@ -377,19 +379,23 @@ fun ProfileContent(
     if (uiState.showDeleteAccountDialog) {
         AlertDialog(
             onDismissRequest = { onEvent(ProfileUiEvent.DeleteAccountDismissed) },
-            title = { Text("Delete Account", fontWeight = FontWeight.Bold, color = Color(0xFFD94040)) },
-            text = { Text("This action is permanent and cannot be undone. All your data, transaction history, and wallet balance will be deleted forever.", color = Color(0xFF5A6480)) },
+            title = { Text(stringResource(R.string.delete_account), fontWeight = FontWeight.Bold, color = Color(0xFFD94040)) },
+            text = {
+                Text(
+                    stringResource(R.string.this_action_is_permanent_and_cannot_be_undone_all_your_data_transaction_history_and_wallet_balance_will_be_deleted_forever),
+                color = Color(0xFF5A6480))
+            },
             confirmButton = {
                 Button(
                     onClick = { onEvent(ProfileUiEvent.DeleteAccountConfirmed) },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD94040))
                 ) {
-                    Text("Delete Forever")
+                    Text(stringResource(R.string.delete_forever))
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = { onEvent(ProfileUiEvent.DeleteAccountDismissed) }) {
-                    Text("Cancel", color = Color(0xFF0B1A3E))
+                    Text(stringResource(R.string.cancell), color = Color(0xFF0B1A3E))
                 }
             },
             containerColor = Color(0xFFF7F5F0)

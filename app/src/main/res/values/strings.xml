@@ -98,6 +98,15 @@
     <string name="section_messages_header">Messages</string>
     <string name="display_name">Display Name</string>
     <string name="bio">Bio</string>
+    <string name="this_action_is_permanent_and_cannot_be_undone_all_your_data_transaction_history_and_wallet_balance_will_be_deleted_forever">This action is permanent and cannot be undone. All your data, transaction history, and wallet balance will be deleted forever.</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="are_you_sure_you_want_to_sign_out_you_will_need_to_sign_in_again">Are you sure you want to sign out? You will need to sign in again.</string>
+    <string name="sign_out2">Sign Out</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_forever">Delete Forever</string>
+    <string name="cancell">Cancel</string>
+    <string name="wire_v_build_2026">Wire v%1$s · Build 2026</string>
 
 
 </resources>
