@@ -25,12 +25,12 @@ fun ProfileStatsCard(
             .fillMaxWidth()
             .padding(horizontal = 22.dp)
             .border(
-                width = 1.5.dp,
-                color = Color(0xFF0B1A3E).copy(alpha = 0.09f),
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
                 shape = RoundedCornerShape(20.dp)
             ),
         shape = RoundedCornerShape(20.dp),
-        color = Color.White,
+        color = MaterialTheme.colorScheme.surface,
         shadowElevation = 2.dp
     ) {
         Row(modifier = Modifier.fillMaxWidth()) {
@@ -75,13 +75,13 @@ private fun StatItem(
             text = value,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF0B1A3E)
+            color = MaterialTheme.colorScheme.onSurface
         )
         Text(
             text = label.uppercase(),
             fontSize = 9.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF9AA0B4),
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             letterSpacing = 0.8.sp,
             modifier = Modifier.padding(top = 3.dp)
         )
@@ -98,7 +98,7 @@ private fun VerticalDivider() {
     ) {
         Divider(
             modifier = Modifier.fillMaxHeight(),
-            color = Color(0xFF0B1A3E).copy(alpha = 0.09f),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
             thickness = 1.dp
         )
     }

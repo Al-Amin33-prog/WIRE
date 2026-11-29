@@ -30,12 +30,12 @@ fun ProfileDangerZone(
             .fillMaxWidth()
             .padding(horizontal = 22.dp)
             .border(
-                width = 1.5.dp,
-                color = Color(0xFFD94040).copy(alpha = 0.18f),
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
                 shape = RoundedCornerShape(20.dp)
             ),
         shape = RoundedCornerShape(20.dp),
-        color = Color(0xFFD94040).copy(alpha = 0.04f)
+        color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.15f)
     ) {
         Column {
             // Sign Out

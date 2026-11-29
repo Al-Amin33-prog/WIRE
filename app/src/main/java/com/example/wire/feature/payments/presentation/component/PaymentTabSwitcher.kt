@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.sp
 import com.example.wire.R
 import com.example.wire.feature.payments.presentation.state.PaymentTab
 
-
 @Composable
 fun PaymentTabSwitcher(
     selectedTab: PaymentTab,
@@ -31,13 +30,13 @@ fun PaymentTabSwitcher(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp)
-            .height(56.dp)
+            .padding(horizontal = 20.dp)
+            .height(44.dp)
             .background(
-                MaterialTheme.colorScheme.primary,
-                RoundedCornerShape(16.dp)
+                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                RoundedCornerShape(12.dp)
             )
-            .padding(4.dp)
+            .padding(3.dp)
     ) {
         TabItem(
             label = stringResource(R.string.keypad),
@@ -64,16 +63,16 @@ private fun TabItem(
     Surface(
         modifier = modifier.fillMaxHeight(),
         onClick = onClick,
-        color = if (isSelected) Color.White else Color.Transparent,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
-        shadowElevation = if (isSelected) 2.dp else 0.dp
+        color = if (isSelected) MaterialTheme.colorScheme.surface else Color.Transparent,
+        shape = RoundedCornerShape(10.dp),
+        shadowElevation = if (isSelected) 1.dp else 0.dp
     ) {
         Box(contentAlignment = Alignment.Center) {
             Text(
                 text = label,
                 fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                color = if (isSelected) Color.Black else Color.Gray
+                fontSize = 13.sp,
+                color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

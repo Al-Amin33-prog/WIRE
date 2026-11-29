@@ -41,14 +41,14 @@ fun ProfileContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F5F0))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         if (profile == null) {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = Color(0xFF0B1A3E))
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
         } else {
             Column(
@@ -80,9 +80,11 @@ fun ProfileContent(
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Color(0xFFC9952A),
-                                focusedLabelColor = Color(0xFFC9952A),
-                                cursorColor = Color(0xFF0B1A3E)
+                                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                                cursorColor = MaterialTheme.colorScheme.primary,
+                                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                                unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         )
                         Spacer(modifier = Modifier.height(10.dp))
@@ -93,9 +95,11 @@ fun ProfileContent(
                             modifier = Modifier.fillMaxWidth(),
                             maxLines = 3,
                             colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Color(0xFFC9952A),
-                                focusedLabelColor = Color(0xFFC9952A),
-                                cursorColor = Color(0xFF0B1A3E)
+                                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                                cursorColor = MaterialTheme.colorScheme.primary,
+                                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                                unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         )
                     } else {
@@ -103,19 +107,19 @@ fun ProfileContent(
                             text = profile.displayName,
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF0B1A3E)
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                         Text(
                             text = "@${profile.username} · Wire",
                             fontSize = 13.sp,
-                            color = Color(0xFF5A6480),
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
                             modifier = Modifier.padding(top = 3.dp)
                         )
                         if (!profile.bio.isNullOrBlank()) {
                             Text(
                                 text = profile.bio,
                                 fontSize = 13.sp,
-                                color = Color(0xFF5A6480),
+                                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
                                 lineHeight = 20.sp,
                                 modifier = Modifier.padding(top = 8.dp)
                             )
@@ -144,8 +148,8 @@ fun ProfileContent(
                         title = "Personal Information",
                         subtitle = "Name, email, phone number",
                         icon = Icons.Outlined.Person,
-                        iconTint = Color(0xFF0B1A3E),
-                        iconBackground = Color(0xFF0B1A3E).copy(alpha = 0.07f),
+                        iconTint = MaterialTheme.colorScheme.primary,
+                        iconBackground = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                         onClick = { }
                     )
                     ProfileSectionDivider()
@@ -159,14 +163,14 @@ fun ProfileContent(
                         trailingContent = {
                             Surface(
                                 shape = MaterialTheme.shapes.small,
-                                color = Color(0xFF0B1A3E)
+                                color = MaterialTheme.colorScheme.primary
                             ) {
                                 Text(
                                     text = "2 linked",
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onPrimary
                                 )
                             }
                         }
@@ -204,8 +208,8 @@ fun ProfileContent(
                         title = "Biometric Login",
                         subtitle = "Fingerprint or Face ID",
                         icon = Icons.Outlined.Fingerprint,
-                        iconTint = Color(0xFF0B1A3E),
-                        iconBackground = Color(0xFF0B1A3E).copy(alpha = 0.07f),
+                        iconTint = MaterialTheme.colorScheme.primary,
+                        iconBackground = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                         checked = profile.isBiometricEnabled,
                         onCheckedChange = { onEvent(ProfileUiEvent.BiometricToggled(it)) }
                     )
@@ -233,8 +237,8 @@ fun ProfileContent(
                         title = "Trusted Devices",
                         subtitle = "2 devices connected",
                         icon = Icons.Outlined.PhoneAndroid,
-                        iconTint = Color(0xFF0B1A3E),
-                        iconBackground = Color(0xFF0B1A3E).copy(alpha = 0.07f),
+                        iconTint = MaterialTheme.colorScheme.primary,
+                        iconBackground = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                         onClick = { }
                     )
                 }
@@ -247,8 +251,8 @@ fun ProfileContent(
                         title = "Push Notifications",
                         subtitle = "Payments, messages, alerts",
                         icon = Icons.Outlined.Notifications,
-                        iconTint = Color(0xFF0B1A3E),
-                        iconBackground = Color(0xFF0B1A3E).copy(alpha = 0.07f),
+                        iconTint = MaterialTheme.colorScheme.primary,
+                        iconBackground = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                         checked = profile.isPushNotificationsEnabled,
                         onCheckedChange = { onEvent(ProfileUiEvent.NotificationsToggled(it)) }
                     )
@@ -289,8 +293,8 @@ fun ProfileContent(
                         title = "Privacy Policy",
                         subtitle = "Terms & conditions",
                         icon = Icons.Outlined.Description,
-                        iconTint = Color(0xFF0B1A3E),
-                        iconBackground = Color(0xFF0B1A3E).copy(alpha = 0.07f),
+                        iconTint = MaterialTheme.colorScheme.primary,
+                        iconBackground = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                         onClick = { }
                     )
                 }
@@ -310,7 +314,7 @@ fun ProfileContent(
                         .fillMaxWidth()
                         .padding(vertical = 20.dp),
                     fontSize = 11.sp,
-                    color = Color(0xFF9AA0B4),
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center
                 )
@@ -328,9 +332,9 @@ fun ProfileContent(
                         Text("Dismiss", color = Color(0xFFC9952A))
                     }
                 },
-                containerColor = Color(0xFF0B1A3E)
+                containerColor = MaterialTheme.colorScheme.errorContainer
             ) {
-                Text(error, color = Color.White)
+                Text(error, color = MaterialTheme.colorScheme.onErrorContainer)
             }
         }
 
@@ -356,22 +360,22 @@ fun ProfileContent(
     if (uiState.showSignOutDialog) {
         AlertDialog(
             onDismissRequest = { onEvent(ProfileUiEvent.SignOutDismissed) },
-            title = { Text(stringResource(R.string.sign_out), fontWeight = FontWeight.Bold, color = Color(0xFF0B1A3E)) },
-            text = { Text(stringResource(R.string.are_you_sure_you_want_to_sign_out_you_will_need_to_sign_in_again), color = Color(0xFF5A6480)) },
+            title = { Text(stringResource(R.string.sign_out), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) },
+            text = { Text(stringResource(R.string.are_you_sure_you_want_to_sign_out_you_will_need_to_sign_in_again), color = MaterialTheme.colorScheme.onSurfaceVariant) },
             confirmButton = {
                 Button(
                     onClick = { onEvent(ProfileUiEvent.SignOutConfirmed) },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0B1A3E))
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
                     Text(stringResource(R.string.sign_out2))
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = { onEvent(ProfileUiEvent.SignOutDismissed) }) {
-                    Text(stringResource(R.string.cancel), color = Color(0xFF0B1A3E))
+                    Text(stringResource(R.string.cancel), color = MaterialTheme.colorScheme.primary)
                 }
             },
-            containerColor = Color(0xFFF7F5F0)
+            containerColor = MaterialTheme.colorScheme.surface
         )
     }
 
@@ -379,26 +383,27 @@ fun ProfileContent(
     if (uiState.showDeleteAccountDialog) {
         AlertDialog(
             onDismissRequest = { onEvent(ProfileUiEvent.DeleteAccountDismissed) },
-            title = { Text(stringResource(R.string.delete_account), fontWeight = FontWeight.Bold, color = Color(0xFFD94040)) },
+            title = { Text(stringResource(R.string.delete_account), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error) },
             text = {
                 Text(
                     stringResource(R.string.this_action_is_permanent_and_cannot_be_undone_all_your_data_transaction_history_and_wallet_balance_will_be_deleted_forever),
-                color = Color(0xFF5A6480))
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             },
             confirmButton = {
                 Button(
                     onClick = { onEvent(ProfileUiEvent.DeleteAccountConfirmed) },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD94040))
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
                     Text(stringResource(R.string.delete_forever))
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = { onEvent(ProfileUiEvent.DeleteAccountDismissed) }) {
-                    Text(stringResource(R.string.cancell), color = Color(0xFF0B1A3E))
+                    Text(stringResource(R.string.cancell), color = MaterialTheme.colorScheme.onSurface)
                 }
             },
-            containerColor = Color(0xFFF7F5F0)
+            containerColor = MaterialTheme.colorScheme.surface
         )
     }
 }
@@ -413,7 +418,7 @@ private fun SectionLabel(text: String) {
             bottom = 8.dp),
         fontSize = 10.sp,
         fontWeight = FontWeight.Bold,
-        color = Color(0xFF9AA0B4),
+        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
         letterSpacing = 1.2.sp
     )
 }

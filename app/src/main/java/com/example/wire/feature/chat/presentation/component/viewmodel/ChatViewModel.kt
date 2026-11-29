@@ -259,11 +259,13 @@ class ChatViewModel @Inject constructor(
         val text = _uiState.value.messageText
         if (text.isBlank()) return
 
+        // Optimistically clear the input field immediately
+        _uiState.update { it.copy(messageText = "") }
+
         viewModelScope.launch {
-            // FIX: Handle the Resource result
             when (val result = chatUseCases.sendMessage(chatId, text)) {
                 is Resource.Success -> {
-                    _uiState.update { it.copy(messageText = "", error = null) }
+                    _uiState.update { it.copy(error = null) }
                 }
                 is Resource.Error -> {
                     _uiState.update { it.copy(error = mapError(result.error)) }

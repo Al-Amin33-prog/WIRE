@@ -6,7 +6,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 // Wraps a group of rows in a card with dividers between them
@@ -20,12 +19,12 @@ fun ProfileSectionCard(
             .fillMaxWidth()
             .padding(horizontal = 22.dp)
             .border(
-                width = 1.5.dp,
-                color = Color(0xFF0B1A3E).copy(alpha = 0.09f),
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
                 shape = RoundedCornerShape(20.dp)
             ),
         shape = RoundedCornerShape(20.dp),
-        color = Color.White,
+        color = MaterialTheme.colorScheme.surface,
         shadowElevation = 2.dp
     ) {
         Column(content = content)
@@ -36,7 +35,7 @@ fun ProfileSectionCard(
 fun ProfileSectionDivider() {
     Divider(
         modifier = Modifier.padding(horizontal = 16.dp),
-        color = Color(0xFF0B1A3E).copy(alpha = 0.09f),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
         thickness = 1.dp
     )
 }

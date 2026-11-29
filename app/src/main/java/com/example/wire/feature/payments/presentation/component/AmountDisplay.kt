@@ -3,7 +3,6 @@ package com.example.wire.feature.payments.presentation.component
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,9 +20,7 @@ fun AmountDisplay(
     availableBalance: String
 ) {
     Column(
-        modifier = Modifier
-            .systemBarsPadding()
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -36,21 +33,21 @@ fun AmountDisplay(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "$",
-                fontSize = 40.sp,
+                fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1A1A2E)
+                color = MaterialTheme.colorScheme.onBackground
             )
             Text(
                 text = if (amount.isEmpty()) "0.00" else amount,
-                fontSize = 56.sp,
+                fontSize = 38.sp,
                 fontWeight = FontWeight.Black,
-                color = Color(0xFF1A1A2E)
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
 
         Text(
             text = "Available: $$availableBalance",
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
             fontSize = 12.sp
         )
     }
