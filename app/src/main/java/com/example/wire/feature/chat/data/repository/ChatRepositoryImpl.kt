@@ -9,6 +9,7 @@ import com.example.wire.core.network.websocket.WebSocketState
 import com.example.wire.core.worker.WorkScheduler
 import com.example.wire.feature.auth.domain.repository.AuthRepository
 import com.example.wire.feature.chat.data.mapper.toDomain
+import com.example.wire.feature.chat.data.mapper.toDto
 import com.example.wire.feature.chat.data.mapper.toEntity
 import com.example.wire.feature.chat.data.remote.dto.ChatActionDto
 import com.example.wire.feature.chat.data.remote.dto.ChatApiService
@@ -74,7 +75,7 @@ class ChatRepositoryImpl @Inject constructor(
             // 2. Attempt Network Send
             val action = ChatActionDto(
                 action = "SEND",
-                message = message
+                message = message.toDto()
             )
             val json = Json.encodeToString(action)
             webSocketManager.sendMessage(json)
@@ -119,8 +120,16 @@ class ChatRepositoryImpl @Inject constructor(
             messageDao.markChatAsRead(chatId, currentUserId = myId)
 
             // 2. Network Notify
-            val action = "{\"action\":\"READ\", \"message\":{\"senderId\":\"$myId\", \"metadata\":{\"chatId\":\"$chatId\"}}}"
-            webSocketManager.sendMessage(action)
+            val action = ChatActionDto(
+                action = "READ",
+                chatId = chatId,
+                readerId = myId
+            )
+            val json = Json{
+                encodeDefaults = true
+                explicitNulls = false
+            }.encodeToString(action)
+            webSocketManager.sendMessage(json)
 
             Resource.Success(Unit)
         } catch (e: Exception) {

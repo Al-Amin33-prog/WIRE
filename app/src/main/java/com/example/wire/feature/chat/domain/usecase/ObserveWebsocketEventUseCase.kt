@@ -13,17 +13,24 @@ class ObserveWebSocketEventsUseCase @Inject constructor(
     private val webSocketManager: WebSocketManager,
     // Hilt automatically collects all @IntoSet processors here!
     private val processors: Set<@JvmSuppressWildcards WebSocketProcessor>,
-    @ApplicationScope private val scope: CoroutineScope // FIXED: No @field:
+    @ApplicationScope private val scope: CoroutineScope
 ) {
+    private val jsonFormatter = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+        encodeDefaults = true
+        explicitNulls = false
+    }
+
     operator fun invoke() {
         scope.launch {
             webSocketManager.observeMessages().collect { jsonString ->
                 try {
-                    val chatAction = Json.decodeFromString<ChatActionDto>(jsonString)
+                    val chatAction = jsonFormatter.decodeFromString<ChatActionDto>(jsonString)
 
                     // Find the right feature to handle this event
                     processors
-                        .filter{ it.action == chatAction.action }
+                        .filter { it.action == chatAction.action }
                         .forEach { processor ->
                             processor.process(chatAction)
                         }

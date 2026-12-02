@@ -8,7 +8,10 @@ data class MessageDto(
     val senderId: String,
     val receiverId: String,
     val content: String,
-    val timestamp: Long,
     val type: String,
+    val createdAt: Long,
+    val isRead: Boolean = false ,
+    val edited: Boolean = false,
+    val deleted: Boolean = false ,
     val metadata: Map<String,String>? = null
 )
