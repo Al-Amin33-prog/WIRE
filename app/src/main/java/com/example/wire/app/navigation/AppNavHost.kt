@@ -15,6 +15,7 @@ import com.example.wire.feature.auth.presentation.screen.LoginScreen
 import com.example.wire.feature.auth.presentation.screen.SignUpScreen
 import com.example.wire.feature.chat.presentation.screen.conversation.ConversationScreen
 import com.example.wire.feature.contacts.presentation.ContactSelectionScreen
+import com.example.wire.feature.notifications.presentation.screen.NotificationsScreen
 
 @Composable
 fun AppNavHost(
@@ -117,6 +118,10 @@ fun AppNavHost(
                 },
                 onBackClick = { navController.popBackStack() }
             )
+        }
+
+        composable(Routes.Notifications.route) {
+            NotificationsScreen(onBackClick = { navController.popBackStack() })
         }
     }
 }

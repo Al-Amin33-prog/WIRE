@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -22,8 +22,6 @@ import com.example.wire.app.navigation.NavigatorImpl
 import com.example.wire.core.navigation.routes.BottomNavItem
 import com.example.wire.core.navigation.routes.Routes
 import com.example.wire.feature.chat.presentation.screen.chat_list.ChatListScreen
-import com.example.wire.feature.contacts.presentation.ContactSelectionScreen
-import com.example.wire.feature.notifications.presentation.screen.NotificationsScreen
 import com.example.wire.feature.payments.presentation.screen.PaymentSuccessScreen
 import com.example.wire.feature.payments.presentation.screen.SendMoneyScreen
 import com.example.wire.feature.profile.presentation.screen.ProfileScreen
@@ -47,9 +45,9 @@ fun MainScreen(navigatorImpl: NavigatorImpl) {
     Scaffold(
         bottomBar = {
             NavigationBar(
-                containerColor = MaterialTheme.colorScheme.background,
-                contentColor = MaterialTheme.colorScheme.primary,
-                tonalElevation = 0.dp
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                tonalElevation = 2.dp
             ) {
                 items.forEach { item ->
                     // This logic ensures the 'Send' icon is highlighted when on the send route
@@ -76,12 +74,23 @@ fun MainScreen(navigatorImpl: NavigatorImpl) {
                                     Modifier.rotate(-55f)
                                 } else {
                                     Modifier
-                                },
-                                tint = if (isSelected) MaterialTheme.colorScheme.primary else Color.Gray
+                                }
                             )
                         },
-                        label = { Text(item.title, fontSize = 10.sp) },
-                        colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent)
+                        label = {
+                            Text(
+                                text = item.title,
+                                fontSize = 10.sp,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                            )
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                        )
                     )
                 }
             }
@@ -99,15 +108,13 @@ fun MainScreen(navigatorImpl: NavigatorImpl) {
                     onChatClick = { chatId ->
                         navigatorImpl.navController?.navigate(Routes.Conversation.createRoute(chatId))
                     },
-                    onNotificationClick = { navController.navigate("notifications") },
+                    onNotificationClick = {
+                        navigatorImpl.navController?.navigate(Routes.Notifications.route)
+                    },
                     onFabClick = {
-                        navController.navigate("contact_selection")
+                        navigatorImpl.navController?.navigate("contact_selection")
                     }
                 )
-            }
-
-            composable("notifications") {
-                NotificationsScreen(onBackClick = { navController.popBackStack() })
             }
 
             composable(BottomNavItem.Wallet.route) {
@@ -182,14 +189,6 @@ fun MainScreen(navigatorImpl: NavigatorImpl) {
                         navigatorImpl.navController?.navigate(Routes.AuthGate.route) {
                             popUpTo(0)
                         }
-                    }
-                )
-            }
-            composable("contact_selection") {
-                ContactSelectionScreen(
-                    onBackClick = { navController.popBackStack() },
-                    onContactSelected = { chatId ->
-                        navigatorImpl.navController?.navigate(Routes.Conversation.createRoute(chatId))
                     }
                 )
             }

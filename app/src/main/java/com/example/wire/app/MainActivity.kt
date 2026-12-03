@@ -44,7 +44,7 @@ class MainActivity : FragmentActivity() {
             // 2. Link it to your NavigatorImpl so the app can navigate via UseCases
             navigatorImpl.navController = navController
 
-            WireTheme(darkTheme = false) {
+            WireTheme {
                 CompositionLocalProvider(LocalFragmentActivity provides this) {
 
                     LaunchedEffect(intent) {
