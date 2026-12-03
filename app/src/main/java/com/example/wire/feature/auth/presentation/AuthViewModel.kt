@@ -15,7 +15,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -142,13 +141,26 @@ class AuthViewModel @Inject constructor(
     private fun createAccount() {
         viewModelScope.launch {
             val current = _uiState.value
+            if (current.email.isBlank() || current.password.isBlank()) {
+                _uiState.update { it.copy(errorMessage = "Email and Password cannot be empty") }
+                return@launch
+            }
             if (current.password != current.confirmPassword) {
                 _uiState.update { it.copy(errorMessage = "Passwords do not match") }
                 return@launch
             }
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+
+            val derivedDisplayName = current.displayName.ifBlank {
+                current.email.substringBefore("@")
+                    .replace(".", " ")
+                    .replace("_", " ")
+                    .split(" ")
+                    .joinToString(" ") { it.replaceFirstChar(Char::titlecase) }
+            }
+
             val params = CreateAccountUseCase.Params(
-                current.email, current.password, current.displayName, current.phone
+                current.email, current.password, derivedDisplayName, current.phone
             )
 
             // FIX: Access through authUseCases

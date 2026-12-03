@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -40,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -57,6 +55,7 @@ fun SignUpContent(
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -66,8 +65,9 @@ fun SignUpContent(
                 navigationIcon = {
                     IconButton(onClick = onNavigateToLogin) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = MaterialTheme.colorScheme.onBackground
                         )
                     }
                 },
@@ -80,10 +80,10 @@ fun SignUpContent(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .background(MaterialTheme.colorScheme.background)
-                .padding(horizontal = 28.dp, vertical = 20.dp)
                 .padding(padding)
+                .padding(horizontal = 28.dp, vertical = 12.dp)
         ) {
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = stringResource(R.string.signup_create_account),
@@ -91,28 +91,13 @@ fun SignUpContent(
                 color = MaterialTheme.colorScheme.onBackground
             )
 
-            Spacer(modifier = Modifier.height(28.dp))
-            Text(
-                text = stringResource(R.string.full_name),
-                style = MaterialTheme.typography.labelLarge,
-                color = Color.Gray
-            )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-            OutlinedTextField(
-                value = uiState.displayName,
-                onValueChange = { onEvent(AuthUiEvent.DisplayNameChanged(it)) },
-                label = { Text(stringResource(R.string.signup_full_name)) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
+            // --- EMAIL ---
             Text(
-                stringResource(R.string.email),
+                text = stringResource(R.string.email),
                 style = MaterialTheme.typography.labelLarge,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
             )
             Spacer(modifier = Modifier.height(4.dp))
 
@@ -125,29 +110,13 @@ fun SignUpContent(
                 singleLine = true
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                //  text = stringResource(R.string.full_name),
-                "PHONE",
-                style = MaterialTheme.typography.labelLarge,
-                color = Color.Gray
-            )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-            OutlinedTextField(
-                value = uiState.phone,
-                onValueChange = { onEvent(AuthUiEvent.OnPhoneChange(it)) },
-                label = { Text(stringResource(R.string.signup_phone_number)) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
+            // --- PASSWORD ---
             Text(
                 text = stringResource(R.string.password),
                 style = MaterialTheme.typography.labelLarge,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
             )
             Spacer(modifier = Modifier.height(4.dp))
 
@@ -165,21 +134,22 @@ fun SignUpContent(
                         Icon(
                             imageVector = if (passwordVisible) Icons.Default.Visibility
                             else Icons.Default.VisibilityOff,
-                            contentDescription = null,
+                            contentDescription = "Toggle password visibility",
                             tint = Color.Gray
                         )
                     }
                 }
-
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // --- CONFIRM PASSWORD ---
             Text(
                 text = stringResource(R.string.signup_confirm_password),
                 style = MaterialTheme.typography.labelLarge,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
             )
+            Spacer(modifier = Modifier.height(4.dp))
 
             OutlinedTextField(
                 value = uiState.confirmPassword,
@@ -195,15 +165,14 @@ fun SignUpContent(
                         Icon(
                             imageVector = if (passwordVisible) Icons.Default.Visibility
                             else Icons.Default.VisibilityOff,
-                            contentDescription = null,
+                            contentDescription = "Toggle password visibility",
                             tint = Color.Gray
                         )
                     }
                 }
-
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             uiState.errorMessage?.let { error ->
                 Text(
@@ -219,13 +188,16 @@ fun SignUpContent(
                 enabled = !uiState.isLoading
             ) {
                 if (uiState.isLoading) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
                 } else {
                     Text(stringResource(R.string.signup_button_text))
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -241,22 +213,19 @@ fun SignUpContent(
                     modifier = Modifier.clickable { onNavigateToLogin() }
                 )
             }
-            Spacer(modifier = Modifier.height(12.dp))
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center
             ) {
                 Text(
-                    stringResource(R.string.by_joining_in_u_agree),
+                    text = stringResource(R.string.by_joining_in_u_agree),
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelSmall
-
-
                 )
             }
-
         }
     }
-
-
 }

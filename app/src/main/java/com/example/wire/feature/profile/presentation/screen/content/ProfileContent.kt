@@ -52,12 +52,9 @@ fun ProfileContent(
             }
         } else {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .padding(bottom = 90.dp)
+                modifier = Modifier.fillMaxSize()
             ) {
-                // Header — cover + avatar + edit button
+                // 📌 FIXED HEADER SECTION
                 ProfileHeader(
                     profile = profile,
                     isEditing = uiState.isEditing,
@@ -66,9 +63,9 @@ fun ProfileContent(
                     onCancelClicked = { onEvent(ProfileUiEvent.CancelEditClicked) }
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-                // Name and bio block
+                // Name and bio block (Pinned below avatar)
                 Column(
                     modifier = Modifier.padding(horizontal = 22.dp)
                 ) {
@@ -87,7 +84,7 @@ fun ProfileContent(
                                 unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         )
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
                         OutlinedTextField(
                             value = uiState.editBio,
                             onValueChange = { onEvent(ProfileUiEvent.BioChanged(it)) },
@@ -105,32 +102,43 @@ fun ProfileContent(
                     } else {
                         Text(
                             text = profile.displayName,
-                            fontSize = 24.sp,
+                            fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground
                         )
+                        val username = profile.username.ifBlank {
+                            profile.displayName.lowercase().replace(" ", "_").take(15) + "_" + profile.uid.take(4).lowercase()
+                        }
                         Text(
-                            text = "@${profile.username} · Wire",
+                            text = "@$username · Wire",
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                            modifier = Modifier.padding(top = 3.dp)
+                            modifier = Modifier.padding(top = 2.dp)
                         )
                         if (!profile.bio.isNullOrBlank()) {
                             Text(
                                 text = profile.bio,
-                                fontSize = 13.sp,
+                                fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                                lineHeight = 20.sp,
-                                modifier = Modifier.padding(top = 8.dp)
+                                lineHeight = 18.sp,
+                                modifier = Modifier.padding(top = 4.dp)
                             )
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-                // Stats card
-                ProfileStatsCard(profile = profile)
+                // 📜 SCROLLABLE CONTENT SECTION
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(scrollState)
+                        .padding(bottom = 90.dp)
+                ) {
+                    // Stats card
+                    ProfileStatsCard(profile = profile)
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -320,6 +328,7 @@ fun ProfileContent(
                 )
             }
         }
+    }
 
         // Error snackbar
         uiState.errorMessage?.let { error ->

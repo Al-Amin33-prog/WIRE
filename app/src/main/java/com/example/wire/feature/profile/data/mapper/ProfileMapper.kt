@@ -60,25 +60,32 @@ fun UserEntity.toDomain(
 
 // Maps Firebase user to a local Profile
 // Used when backend call fails but Firebase session exists
-fun FirebaseUser.toLocalProfile(): Profile = Profile(
-    uid = uid,
-    displayName = displayName ?: "Wire User",
-    email = email ?: "",
-    phoneNumber = phoneNumber,
-    wireId = "WIRE·${uid.take(8).uppercase()}",
-    avatarUrl = photoUrl?.toString(),
-    bio = null,
-    isKycVerified = false,
-    totalSent = 0.0,
-    totalReceived = 0.0,
-    totalTransfers = 0,
-    contactCount = 0,
-    isBiometricEnabled = false,
-    isPaymentPinEnabled = false,
-    isPushNotificationsEnabled = true,
-    currency = "USD",
-    appVersion = "1.0.0",
-    joinedAt = 20,
-    username = ""
+fun FirebaseUser.toLocalProfile(): Profile {
+    val base = displayName?.takeIf { it.isNotBlank() }
+        ?: email?.substringBefore("@")
+        ?: "user"
+    val cleanBase = base.lowercase().replace(Regex("[^a-z0-9_]"), "_").take(15)
+    val derivedUsername = "${cleanBase}_${uid.take(4).lowercase()}"
 
-)
+    return Profile(
+        uid = uid,
+        displayName = displayName ?: "Wire User",
+        email = email ?: "",
+        phoneNumber = phoneNumber,
+        wireId = "WIRE·${uid.take(8).uppercase()}",
+        avatarUrl = photoUrl?.toString(),
+        bio = null,
+        isKycVerified = false,
+        totalSent = 0.0,
+        totalReceived = 0.0,
+        totalTransfers = 0,
+        contactCount = 0,
+        isBiometricEnabled = false,
+        isPaymentPinEnabled = false,
+        isPushNotificationsEnabled = true,
+        currency = "USD",
+        appVersion = "1.0.0",
+        joinedAt = System.currentTimeMillis(),
+        username = derivedUsername
+    )
+}
