@@ -9,6 +9,7 @@ import com.example.wire.core.worker.WorkScheduler
 import com.example.wire.feature.auth.domain.repository.AuthRepository
 import com.example.wire.feature.chat.data.processor.ChatMessageProcessor
 import com.example.wire.feature.chat.data.processor.DeleteMessageProcessor
+import com.example.wire.feature.chat.data.processor.MessageAckProcessor
 import com.example.wire.feature.chat.data.remote.dto.ChatApiService
 import com.example.wire.feature.chat.data.repository.ChatRepositoryImpl
 import com.example.wire.feature.chat.data.wrapper.ChatUseCases
@@ -86,5 +87,12 @@ object ChatModule {
         messageDao: MessageDao
     ): WebSocketProcessor {
         return DeleteMessageProcessor(messageDao)
+    }
+    @Provides
+    @IntoSet
+    fun provideMessageAckProcessor(
+        messageDao: MessageDao
+    ): WebSocketProcessor{
+        return MessageAckProcessor(messageDao)
     }
 }

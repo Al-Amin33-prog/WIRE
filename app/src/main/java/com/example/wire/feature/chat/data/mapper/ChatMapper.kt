@@ -19,7 +19,7 @@ fun MessageDto.toDomain(): Message {
         id = this.id,
         senderId = this.senderId,
         content = this.content,
-        timestamp = this.timestamp,
+        timestamp = this.createdAt,
         type = try {
             MessageType.valueOf(this.type)
         } catch (e: Exception) {
@@ -40,7 +40,7 @@ fun MessageDto.toEntity(chatId: String): MessageEntity {
         chatId = chatId,
         senderId = this.senderId,
         content = this.content,
-        timestamp = this.timestamp,
+        timestamp = this.createdAt,
         status = MessageStatus.SENT.name,
         type = this.type,
         isRead = true,

@@ -24,7 +24,7 @@ class PaymentProcessor @Inject constructor(
                 amount = msg.content.toDoubleOrNull() ?: 0.0,
                 type = "RECEIVE",
                 status = "COMPLETED",
-                timestamp = msg.timestamp,
+                timestamp = msg.createdAt,
                 note = msg.metadata?.get("note"),
                 counterPartyName = msg.metadata?.get("senderName") ?: "Unknown",
                 counterPartyId = msg.senderId
